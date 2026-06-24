@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de examenes</title>
+    <link rel="stylesheet" href="./CSS/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <i class="ti ti-menu-2"></i>
+            <h5>AcmeSchool</h5>
+        </div>
+
+        <div class="header-buttons-mid">
+                <button onclick="window.location.href='./resolver.html'">Resolver Examen</button>
+                <button onclick="window.location.href='./crear_examen.html'">Examenes</button>
+                <button onclick="window.location.href='./gestion_usuarios.html'">Usuarios</button>
+                <button onclick="window.location.href='./historial.html'">Historial</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+            <!-- Feature 23: badge de cargo -->
+            <span id="badge-cargo"></span>
+            <!-- Feature 1: boton modo oscuro -->
+            <button onclick="toggleOscuro()" style="background:none; border:1px solid var(--border); border-radius:0.4rem; padding:0.3rem 0.6rem; cursor:pointer; color:var(--primary);">🌙</button>
+            <button class="header-buttons-out" onclick="window.location.href='./login.html'">Salir</button>
+        </div>
+    </header>
+    <main class="main">
+        <section class="main-head">
+            <p id="main-head-gris">Banco de pruebas</p>
+            <h1>Gestion de examenes</h1>
+            <p id="main-head-subtitle">Configurar examenes, preguntas y respuestas. Cada pregunta admite una unica respuesta correcta.</p>
+        </section>
+        <section class="desktop-container">
+            <section class="main-container-top">
+                <div class="main-container-top-form">
+                    <h5>Crear Examen</h5>
+                    <form action="">
+                        <label for="code">Codigo</label>
+                        <input type="text" id="codigo" placeholder="Ej. JS-101" required>
+                        <span class="error" id="error-codigo"></span>
+                        <label for="title">Titulo</label>
+                        <input type="text" id="titulo" placeholder="Ej. Fundamentos JS" required>
+                        <span class="error" id="error-titulo"></span>
+                        <div class="main-container-top-form-grid-inputs">
+                            <div class="main-container-top-form-grid-inputs-cards">
+                                <label for="time">Tiempo (Minutos)</label>
+                                <input type="number" id="tiempo" placeholder="Maximo 60 min" required min="1" max="60">
+                                <span class="error" id="error-tiempo"></span>
+                            </div>
+                            <div class="main-container-top-form-grid-inputs-cards">
+                                <label for="telefono">Porcentaje de aprobacion</label>
+                                <input type="number" id="porcentaje" placeholder="100%" required min="0" max="100">
+                                <span class="error" id="error-porcentaje"></span>
+                            </div>
+                            <!-- Feature 7: campo de limite de intentos -->
+                            <div class="main-container-top-form-grid-inputs-cards">
+                                <label for="maxIntentos">Límite de intentos</label>
+                                <input type="number" id="maxIntentos" placeholder="Ej: 3 (0 = sin límite)" min="0">
+                            </div>
+                        </div>
+                         <div class="main-container-top-form-grid-inputs-text-area">
+                                <label for="desc">Descripcion del examen</label>
+                                <textarea name="desc" id="descripcion" placeholder="Descripcion del examen..." rows="4" cols="30"></textarea>
+                                <span class="error" id="error-descripcion"></span>
+                        </div>
+                        <section class="main-container-questions">
+                            <div class="main-container-questions-title">
+                                <h6>Preguntas</h6> <button type="button" onclick="agregarPreguntas()" id ="btnAgregar">Agregar preguntas</button>
+                            </div>
+                            <div id="contenedor-preguntas"></div>
+                        </section>
+
+                        <div id="main-container-bottom-form">
+                            <div class="main-container-bottom-left">
+                                <button type="button" onclick="crearExamen()" id="crear">Crear Examen</button>
+                            </div>
+                            <div class="main-container-bottom-right">
+                                <button type="button" onclick="limpiarFormulario()" id="limpiar" >Limpiar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <section class="main-container-bottom">
+                <div class="users">
+                    <div class="users-top">
+                        <h6>Examenes registrados</h6>
+                        <p>0 registros</p>
+                    </div>
+                    <!-- filtros de examenes registrados -->
+                    <div class="examenes-filtros">
+                        <input
+                            type="text"
+                            id="buscar-examen-admin"
+                            placeholder="Buscar por título o código..."
+                            oninput="filtrarExamenesAdmin()"
+                            class="examenes-filtro-input"
+                        >
+                        <select id="filtro-porcentaje-examen" onchange="filtrarExamenesAdmin()" class="examenes-filtro-select">
+                            <option value="">Cualquier % aprobación</option>
+                            <option value="bajo">Fácil (60% o menos)</option>
+                            <option value="medio">Medio (61% a 79%)</option>
+                            <option value="alto">Exigente (80% o más)</option>
+                        </select>
+                        <select id="filtro-orden-examen" onchange="filtrarExamenesAdmin()" class="examenes-filtro-select">
+                            <option value="">Sin ordenar</option>
+                            <option value="titulo">Título A-Z</option>
+                            <option value="porcentaje-asc">Menor % aprobación</option>
+                            <option value="porcentaje-desc">Mayor % aprobación</option>
+                            <option value="tiempo-asc">Menor tiempo</option>
+                            <option value="tiempo-desc">Mayor tiempo</option>
+                        </select>
+                    </div>
+                    <p id="contador-examenes-admin" class="examenes-contador"></p>
+                    <div id="examenes"></div>
+                    <!-- Feature 11: paginacion de examenes -->
+                    <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 1rem; justify-content:center;">
+                        <button onclick="paginaAnteriorExamenes()" style="padding:0.3rem 0.75rem; border:1px solid var(--border); border-radius:0.4rem; background:var(--card); color:var(--primary); cursor:pointer;">← Anterior</button>
+                        <span id="pagina-info-examenes" style="font-size:0.85rem; color:var(--secondary);"></span>
+                        <button onclick="paginaSiguienteExamenes()" style="padding:0.3rem 0.75rem; border:1px solid var(--border); border-radius:0.4rem; background:var(--card); color:var(--primary); cursor:pointer;">Siguiente →</button>
+                    </div>
+                </div>
+             </section>
+        </section>
+    </main>
+    <script src="./JS/auth.js"></script>
+    <script src="./JS/dashboard.js"></script>
+    <script src="./JS/examen.js"></script>
+</body>
+</html>

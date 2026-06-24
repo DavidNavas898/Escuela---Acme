@@ -1,0 +1,136 @@
+.tabla-historial {
+    width: 90%;
+    margin: 0 auto 2rem auto;
+    border-collapse: collapse;
+    font-family: var(--font);
+    font-size: 0.85rem;
+}
+.tabla-historial th {
+    background: #0f172a;
+    color: #f1f5f9;
+    padding: 0.6rem 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+.tabla-historial td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary);
+}
+.tabla-historial tr:hover td {
+    background: var(--card);
+}
+.badge-aprobado {
+    background: #dcfce7;
+    color: #166534;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge-reprobado {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.sin-resultados {
+    text-align: center;
+    color: var(--secondary);
+    padding: 2rem;
+}
+.historial-acciones {
+    width: 92%;
+    margin: 0 auto 1rem auto;
+    display: flex;
+    justify-content: flex-start;
+}
+/* oscuro: tabla */
+body.oscuro .tabla-historial th {
+    background: #1e1e1e;
+    color: #e4e4e7;
+}
+body.oscuro .tabla-historial td {
+    border-color: #3f3f46;
+}
+
+.main-head{
+    padding: 0 4rem;
+}
+/* ── Panel de filtros del historial ── */
+.historial-filtros {
+    width: 90%;
+    margin: 0 auto 1rem auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.historial-filtro-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+    background: var(--card);
+    color: var(--primary);
+}
+
+.historial-filtro-select {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    font-size: 0.85rem;
+    background: var(--card);
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.historial-btn-limpiar {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    background: var(--card);
+    color: var(--secondary);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.historial-btn-limpiar:hover {
+    background: var(--border);
+}
+
+.historial-contador {
+    width: 90%;
+    margin: 0 auto 0.5rem auto;
+    font-size: 0.8rem;
+    color: var(--secondary);
+}
+
+.historial-btn-borrar {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--danger);
+    border-radius: 0.4rem;
+    color: var(--danger);
+    background: var(--card);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* oscuro: filtros */
+body.oscuro .historial-filtro-input,
+body.oscuro .historial-filtro-select {
+    background-color: #252525;
+    color: #e4e4e7;
+    border-color: #3f3f46;
+}
+
+body.oscuro .historial-btn-limpiar {
+    background-color: #252525;
+    color: #71717a;
+    border-color: #3f3f46;
+}

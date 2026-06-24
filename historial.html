@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme School - Historial</title>
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link rel="stylesheet" href="./CSS/historial.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <i class="ti ti-menu-2"></i>
+            <h5>AcmeSchool</h5>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+            <!-- Feature 1: boton modo oscuro -->
+            <button onclick="toggleOscuro()" style="background:none; border:1px solid var(--border); border-radius:0.4rem; padding:0.3rem 0.6rem; cursor:pointer;">🌙</button>
+            <button id="btn-logout" class="btn-logout" title="Cerrar sesión">
+                <i class="ti ti-logout"></i> Cerrar sesión
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="main-head">
+            <p id="main-head-gris">Administrador / Historial</p>
+            <h1>Historial de resultados</h1>
+            <p id="main-head-subtitle">Todos los resultados registrados de los estudiantes</p>
+        </section>
+
+        <!-- panel de filtros del historial -->
+        <div class="historial-filtros">
+            <input
+                type="text"
+                id="filtro-busqueda"
+                placeholder="Buscar por nombre o identificación..."
+                class="historial-filtro-input"
+            >
+            <select id="filtro-estado" class="historial-filtro-select">
+                <option value="">Todos los estados</option>
+                <option value="aprobado">Aprobado</option>
+                <option value="reprobado">Reprobado</option>
+            </select>
+            <select id="filtro-codigo" class="historial-filtro-select">
+                <option value="">Todos los exámenes</option>
+                <!-- se llena con JS -->
+            </select>
+            <select id="filtro-orden" class="historial-filtro-select">
+                <option value="fecha-desc">Más reciente primero</option>
+                <option value="fecha-asc">Más antiguo primero</option>
+                <option value="porcentaje-desc">Mayor porcentaje</option>
+                <option value="porcentaje-asc">Menor porcentaje</option>
+                <option value="nombre-az">Nombre A-Z</option>
+            </select>
+            <button onclick="limpiarFiltros()" class="historial-btn-limpiar">
+                Limpiar filtros
+            </button>
+        </div>
+
+        <p id="contador-historial" class="historial-contador"></p>
+
+        <div id="contenedor-historial">
+            <!-- la tabla se genera con JS -->
+        </div>
+
+        <!-- Feature 18: boton limpiar historial -->
+        <div class="historial-acciones">
+            <button onclick="limpiarHistorial()" class="historial-btn-borrar">
+                🗑 Limpiar historial
+            </button>
+        </div>
+    </main>
+
+    <script src="./JS/historial.js"></script>
+    <script src="./JS/auth.js"></script>
+</body>
+</html>

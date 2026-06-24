@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de usuarios</title>
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <i class="ti ti-menu-2"></i>
+            <h5>AcmeSchool</h5>
+        </div>
+        <nav class="header-nav">
+            <a href="./resolver.html" class="header-nav-link">Resolver examen</a>
+            <a href="./gestion_usuarios.html" class="header-nav-link active">Usuarios</a>
+            <a href="./crear_examen.html" class="header-nav-link">Exámenes</a>
+            <a href="./historial.html" class="header-nav-link">Historial</a>
+        </nav>
+        <div class="header-right">
+            <span class="header-username">Administrador Acme</span>
+            <!-- Feature 1: boton modo oscuro -->
+            <button onclick="toggleOscuro()" style="background:none; border:1px solid var(--border); border-radius:0.4rem; padding:0.3rem 0.6rem; cursor:pointer;">🌙</button>
+            <button class="header-buttons-out" onclick="cerrarSesion()">Cerrar sesion</button>
+        </div>
+        <i class="ti ti-user-circle header-icon-mobile"></i>
+    </header>
+    <main class="main">
+        <section class="main-head">
+            <p id="main-head-gris">Administrador / Usuarios</p>
+            <h1>Gestion de usuarios</h1>
+            <p id="main-head-subtitle">Crea, actualiza y elimina cuentas con acceso a los modulos privados</p>
+        </section>
+        <div class="main-content-desktop">
+        <section class="main-container-top">
+            <div class="main-container-top-form">
+                <h5>Crear Usuarios</h5>
+                <form action="">
+
+                    <label for="name"><i class="fa-solid fa-id-card"></i> Numero de identificacion</label>
+                    <input type="text" id="cedula" placeholder="Ej. 1123800585" required>
+                    <span class="error" id="error-cedula"></span>
+                    <label for="name"><i class="fa-solid fa-user"></i> Nombre</label>
+                    <input type="text" id="name" placeholder="Ej. David Navas" required>
+                    <span class="error" id="error-name"></span>
+                    <div class="main-container-top-form-grid-inputs">
+                        <div class="main-container-top-form-grid-inputs-cards">
+                            <label for="email"><i class="fa-solid fa-envelope"></i> Correo</label>
+                            <input type="email" id="email" placeholder="david@gmail.com" required>
+                            <span class="error" id="error-email"></span>
+                        </div>
+                        <div class="main-container-top-form-grid-inputs-cards">
+                            <label for="telefono"><i class="fa-solid fa-phone"></i> Telefono</label>
+                            <input type="tel" id="telefono" placeholder="3053518339" required>
+                            <span class="error" id="error-telefono"></span>
+                        </div>
+                        <div class="main-container-top-form-grid-inputs-cards">
+                            <label for="name"><i class="fa-solid fa-briefcase"></i> Cargo</label>
+                            <select id="cargo" name="cargo">
+                            <option value="administrativo">Administrativo</option>
+                            <option value="docente">Docente</option>
+                            </select>
+                        </div>
+                        <div class="main-container-top-form-grid-inputs-cards">
+                            <label for="name"><i class="fa-solid fa-lock"></i> Contraseña</label>
+                            <!-- Feature 13: campo contraseña con toggle -->
+                            <div style="display:flex; gap:0.3rem; align-items:center;">
+                                <input type="password" id="password" placeholder="********" required style="flex:1;">
+                                <button type="button" onclick="togglePassword()" style="padding:0.3rem 0.5rem; border:1px solid var(--border); border-radius:4px; background:var(--card); color:var(--primary); cursor:pointer;">👁</button>
+                            </div>
+                            <span class="error" id="error-password"></span>
+                        </div>
+                    </div>
+                    <div id="main-container-bottom-form">
+                        <div class="main-container-bottom-left">
+                            <button type="button" onclick="limpiarFormulario()" id="limpiar">Limpiar</button>
+                        </div>
+                        <div class="main-container-bottom-right">
+                            <button type="button" onclick="crearUsuario()" id="crear">Crear Usuario</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <section class="main-container-bottom">
+            <div class="users">
+                <div class="users-top">
+                    <h6>Usuarios registrados</h6>
+                    <p>0 registros</p>
+                </div>
+                <!-- Feature 3: buscador de usuarios -->
+                <div style="padding:0.5rem 1rem;">
+                    <input type="text" id="buscar-usuario" placeholder="Buscar por nombre o correo..." oninput="buscarUsuario()" style="width:100%; padding:0.4rem 0.6rem; border:1px solid var(--border); border-radius:0.4rem; font-size:0.85rem; box-sizing:border-box;">
+                </div>
+                <!-- Feature 14: botones de ordenar -->
+                <div style="padding:0.25rem 1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button onclick="ordenarPor('name')" style="padding:0.3rem 0.75rem; border:1px solid var(--border); border-radius:0.4rem; background:var(--card); color:var(--primary); cursor:pointer; font-size:0.8rem;">Ordenar por nombre</button>
+                    <button onclick="ordenarPor('cargo')" style="padding:0.3rem 0.75rem; border:1px solid var(--border); border-radius:0.4rem; background:var(--card); color:var(--primary); cursor:pointer; font-size:0.8rem;">Ordenar por cargo</button>
+                </div>
+                <div id="resultado"></div>
+                <!-- Feature 10: paginacion -->
+                <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem 1rem; justify-content:center;">
+                    <button onclick="paginaAnterior()" style="padding:0.3rem 0.75rem; border:1px solid var(--border); border-radius:0.4rem; background:var(--card); color:var(--primary); cursor:pointer;">← Anterior</button>
+                    <span id="pagina-info" style="font-size:0.85rem; color:var(--secondary);"></span>
+                    <button onclick="paginaSiguiente()" style="padding:0.3rem 0.75rem; border:1px solid var(--border); border-radius:0.4rem; background:var(--card); color:var(--primary); cursor:pointer;">Siguiente →</button>
+                </div>
+            </div>
+        </section>
+        </div>
+    </main>
+    <script src="./JS/auth.js"></script>
+    <script src="./JS/app.js"></script>
+</body>
+</html>

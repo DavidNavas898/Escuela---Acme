@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcmeSchool - Resolver examen</title>
+    <link rel="stylesheet" href="./CSS/resolver.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <span class="brand">AcmeSchool</span>
+        <a href="./resolver.html" class="nav-link">Examenes</a>
+        <a href="./login.html" class="nav-link">Login</a>
+        <!-- Feature 1: boton modo oscuro -->
+        <button onclick="toggleOscuro()" style="background:none; border:1px solid var(--border); border-radius:0.4rem; padding:0.3rem 0.6rem; cursor:pointer;">🌙</button>
+    </nav>
+
+    <main class="contenedor" id="vista-listado">
+        <div class="encabezado-seccion">
+            <div class="titulo-seccion">Exámenes disponibles</div>
+            <div class="descripcion-seccion">Selecciona un examen para comenzar. No necesitas una cuenta.</div>
+        </div>
+        <!-- Feature 2: buscador de examenes -->
+        <div class="resolver-filtros">
+            <input type="text" id="buscar-examen" placeholder="Buscar por nombre o código..." oninput="renderizarExamenes(this.value)" class="resolver-filtro-input">
+            <select id="filtro-tiempo" onchange="renderizarExamenes(document.getElementById('buscar-examen').value)" class="resolver-filtro-select">
+                <option value="">Cualquier duración</option>
+                <option value="10">Hasta 10 min</option>
+                <option value="20">Hasta 20 min</option>
+                <option value="30">Hasta 30 min</option>
+                <option value="60">Hasta 60 min</option>
+            </select>
+            <select id="filtro-orden-resolver" onchange="renderizarExamenes(document.getElementById('buscar-examen').value)" class="resolver-filtro-select">
+                <option value="">Sin ordenar</option>
+                <option value="titulo">Título A-Z</option>
+                <option value="tiempo-asc">Menor duración</option>
+                <option value="tiempo-desc">Mayor duración</option>
+                <option value="pct-asc">Más fácil primero</option>
+                <option value="pct-desc">Más exigente primero</option>
+            </select>
+        </div>
+        <div class="cuadricula-examenes" id="cuadricula-examenes"></div>
+    </main>
+
+    <main class="vista-oculta" id="vista-resolviendo">
+        <div class="barra-superior-examen">
+            <div>
+                <div class="titulo-examen-activo" id="titulo-examen-activo">Título del examen</div>
+                <div class="meta-examen-activo" id="meta-examen-activo">0 preguntas · Aprobación: 0%</div>
+            </div>
+            <!-- Feature 16: contador de respondidas -->
+            <div id="contador-respuestas" style="color:var(--secondary); font-size:0.8rem;">0 / 0 respondidas</div>
+            <!-- Feature 22: boton de pausa -->
+            <button id="btn-pausa" onclick="togglePausa()" style="background:#1e293b; color:#f1f5f9; border:none; border-radius:0.4rem; padding:0.4rem 0.8rem; cursor:pointer; font-size:0.8rem;">⏸ Pausar</button>
+            <div class="reloj-examen" id="reloj-examen">00:00</div>
+        </div>
+        <!-- Feature 8: barra de progreso del temporizador -->
+        <div id="barra-tiempo" style="height:4px; background:#6366f1; transition: width 0.9s linear; width:100%;"></div>
+        <div class="cuerpo-examen" id="cuerpo-examen"></div>
+    </main>
+
+    <main class="vista-oculta vista-centrada" id="vista-resultado">
+        <div class="tarjeta-resultado">
+            <div class="puntuacion-resultado" id="puntuacion-resultado">0%</div>
+            <div class="estado-resultado" id="estado-resultado">Resultado</div>
+            <p class="info-resultado" id="info-resultado"></p>
+            <!-- Feature 5: boton descargar CSV -->
+            <button onclick="descargarCSV()" style="margin-top:0.75rem; background:none; border:1px solid var(--border); border-radius:0.4rem; padding:0.5rem 1rem; cursor:pointer; font-size:0.85rem; width:100%; color:var(--primary);">⬇ Descargar resultado (CSV)</button>
+            <button class="btn-volver" id="btn-volver-listado">Volver al listado</button>
+        </div>
+    </main>
+
+    <div class="fondo-modal" id="modal-estudiante">
+        <div class="ventana-modal">
+            <h3 id="titulo-modal-examen">Nombre del examen</h3>
+            <p>Ingresa tus datos para comenzar. Estos quedarán asociados a tus respuestas.</p>
+
+            <div class="grupo-form">
+                <label class="etiqueta-form">Número de identificación</label>
+                <input class="campo-form" id="campo-identificacion-estudiante" placeholder="Ej: 12345678">
+            </div>
+            <div class="grupo-form">
+                <label class="etiqueta-form">Nombre completo</label>
+                <input class="campo-form" id="campo-nombre-estudiante" placeholder="Tu nombre completo">
+            </div>
+
+            <div class="acciones-form">
+                <button class="btn-secundario" id="btn-cerrar-modal">Cancelar</button>
+                <button class="btn-enviar" id="btn-comenzar-examen">Comenzar examen</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificacion"></div>
+
+    <script src="./JS/resolver.js"></script>
+    <script src="./JS/Pruebas.js"></script>
+</body>
+</html>

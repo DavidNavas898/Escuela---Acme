@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme School - Panel</title>
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link rel="stylesheet" href="./CSS/dashboard.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <i class="ti ti-menu-2"></i>
+            <h5>AcmeSchool</h5>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+            <!-- Feature 23: badge de cargo -->
+            <span id="badge-cargo"></span>
+            <!-- Feature 1: boton modo oscuro -->
+            <button onclick="toggleOscuro()" style="background:none; border:1px solid var(--border); border-radius:0.4rem; padding:0.3rem 0.6rem; cursor:pointer;">🌙</button>
+            <button id="btn-logout" class="btn-logout" title="Cerrar sesión">
+                <i class="ti ti-logout"></i> Cerrar sesión
+            </button>
+        </div>
+    </header>
+    <main class="main">
+        <section class="main-head">
+            <p id="main-head-gris">Administrador / Panel</p>
+            <h1>Panel de administración</h1>
+            <p id="main-head-subtitle" id="saludo-usuario">Bienvenido al panel de Acme School</p>
+        </section>
+
+        <section class="dashboard-cards">
+            <a href="./gestion_usuarios.html" class="dashboard-card">
+                <i class="ti ti-users"></i>
+                <h3>Gestión de usuarios</h3>
+                <p>Crea, actualiza y elimina cuentas con acceso a los módulos privados.</p>
+            </a>
+            <a href="./crear_examen.html" class="dashboard-card">
+                <i class="ti ti-file-text"></i>
+                <h3>Gestión de exámenes</h3>
+                <p>Configura exámenes, preguntas y respuestas para tus estudiantes.</p>
+            </a>
+            <a href="./resolver.html" class="dashboard-card" target="_blank">
+                <i class="ti ti-external-link"></i>
+                <h3>Ver módulo público</h3>
+                <p>Abre la vista de resolución de exámenes (no requiere sesión).</p>
+            </a>
+            <!-- Feature 4: enlace al historial -->
+            <a href="./historial.html" class="dashboard-card">
+                <i class="ti ti-chart-bar"></i>
+                <h3>Historial de resultados</h3>
+                <p>Revisa todos los resultados registrados de los estudiantes.</p>
+            </a>
+        </section>
+
+        <!-- Feature 25: estadisticas basicas -->
+        <section class="stats-admin" style="width:90%; margin:0 auto 2rem auto; padding:1rem; border:1px solid var(--border); border-radius:0.5rem; background:var(--card);">
+            <h3 style="margin:0 0 1rem 0; font-size:1rem;">Estadísticas</h3>
+            <p style="margin:0.25rem 0;">Total exámenes: <strong id="stat-examenes">0</strong></p>
+            <p style="margin:0.25rem 0;">Total usuarios: <strong id="stat-usuarios">0</strong></p>
+            <p style="margin:0.25rem 0;">Total intentos registrados: <strong id="stat-intentos">0</strong></p>
+        </section>
+    </main>
+    <script src="./JS/dashboard.js"></script>
+</body>
+</html>

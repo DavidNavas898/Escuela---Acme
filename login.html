@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./CSS/login-styles.css">
+    <title>AcmeSchool - Iniciar Sesión</title>
+</head>
+<body>
+
+    <nav class="navbar">
+        <span class="brand">AcmeSchool</span>
+        <a href="./resolver.html" class="nav-link">Resolver examen</a>
+        <!-- Feature 1: boton modo oscuro -->
+        <button onclick="toggleOscuro()" style="background:none; border:1px solid var(--border); border-radius:0.4rem; padding:0.3rem 0.6rem; cursor:pointer;">🌙</button>
+    </nav>
+
+    <main class="main-container">
+        <div class="login-card">
+            <section class="card-info">
+                <div class="tag">Módulo Privado</div>
+                <h1>Gestiona usuarios y exámenes con una cuenta autorizada.</h1>
+                <p>Ingresa para administrar el banco de exámenes de Acme School.</p>
+                <p>Los estudiantes pueden resolver pruebas desde el módulo público.</p>
+            </section>
+
+            <section class="card-form">
+                <h2>Iniciar sesión</h2>
+
+                <form id="miFormulario" method="POST">
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="admin@acme.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <!-- Feature 13: campo contraseña con toggle -->
+                        <div style="display:flex; gap:0.3rem; align-items:center;">
+                            <input type="password" id="password" name="password" placeholder="••••••••" required style="flex:1;">
+                            <button type="button" onclick="togglePassword()" style="padding:0.6rem 0.75rem; border:1px solid var(--border); border-radius:6px; background:var(--card); color:var(--primary); cursor:pointer;">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="demo-note">
+                        Usuario demo: admin@acme.edu / Admin123
+                    </div>
+
+                    <button type="submit" class="btn-submit">Entrar</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="./JS/login.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./JS/login-controller.js" defer></script>
+    <script src="./JS/Pruebas.js"></script>
+</body>
+</html>
